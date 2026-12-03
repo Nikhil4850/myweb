@@ -325,6 +325,37 @@ const projects = [
   },
 
   {
+    id: 'proj_2dshort_001',
+    title: '🎬 2D YouTube Short Model',
+    description: 'Make a YouTube short video by using the free tool Antigravity. Complete ready-made 2D animation model with a step-by-step setup guide.',
+    tech: ['Model ZIP File', 'Setup PDF'],
+    price: 499,
+    originalPrice: 999,
+    discount: 50,
+    demoUrl: '',
+    noDemo: true,
+    thumbnail: 'https://i.ytimg.com/vi/OnaA1EV37CA/maxresdefault.jpg',
+    features: [
+      'Ready-Made 2D Animation Model',
+      'Works with Free Tool Antigravity',
+      'Complete Model ZIP File Included',
+      'Step-by-Step Setup PDF Guide',
+      'Vertical 9:16 Short Video Format',
+      'No Paid Software Required',
+      'Beginner Friendly Instructions',
+      'Easy to Customize',
+      'Instant Download After Purchase',
+    ],
+    available: true,
+    popular: true,
+    githubZip: '',
+    downloads: [
+      { label: '📦 YouTube Short Model ZIP', icon: '📦', url: 'https://github.com/Harshadip1/Youtube-short-/raw/main/youtube%20short%20model.zip', hint: 'Complete 2D YouTube short model files (ZIP)' },
+      { label: '📄 Setup PDF', icon: '📄', url: 'https://github.com/Harshadip1/Youtube-short-/raw/refs/heads/main/youtube%20short%20model%20setup.pdf', hint: 'Step-by-step setup guide to make your short video with Antigravity' },
+    ],
+  },
+
+  {
     id: 'proj_hms_001',
     title: '🏥 MediCore HMS (Hospital Management System)',
     description: 'Hospital Management System with React Native, Web Dashboard & Role-Based Access.',
