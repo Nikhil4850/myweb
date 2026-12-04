@@ -325,6 +325,36 @@ const projects = [
   },
 
   {
+    id: 'proj_3dshort_001',
+    title: '🎬 3D YouTube Short Video Model',
+    description: 'The model is use to make viral youtube 3d short video',
+    tech: ['3D Model ZIP File', 'Setup PDF'],
+    price: 999,
+    originalPrice: 1999,
+    discount: 50,
+    demoUrl: '',
+    noDemo: true,
+    thumbnail: 'https://tse3.mm.bing.net/th/id/OIP.3L-tE3Z39Ed30AN1aM_kVAHaEK?r=0&w=1280&h=720&rs=1&pid=ImgDetMain&o=7&rm=3',
+    features: [
+      'Ready-Made 3D Animation Model',
+      'Make Viral YouTube Short Videos',
+      'Complete 3D Model ZIP File Included',
+      'Step-by-Step Setup PDF Guide',
+      'Vertical 9:16 Short Video Format',
+      'Beginner Friendly Instructions',
+      'Easy to Customize',
+      'Instant Download After Purchase',
+    ],
+    available: true,
+    popular: true,
+    githubZip: '',
+    downloads: [
+      { label: '📄 3D Model Setup PDF', icon: '📄', url: 'https://raw.githubusercontent.com/Harshadip1/3D-youtbe-short/806112cfb1e24d576045c1d93b1dc7866e1a3c61/3D%20model%20setup%20guide.pdf', hint: 'Step-by-step setup guide for the 3D YouTube short model' },
+      { label: '📦 3D Model ZIP File', icon: '📦', url: 'https://drive.google.com/uc?export=download&id=1Ga1P_DWKFP4kk5_jfdNjnjJZrh2iDtBB', hint: 'Complete 3D YouTube short model files (ZIP)' },
+    ],
+  },
+
+  {
     id: 'proj_2dshort_001',
     title: '🎬 2D YouTube Short Model',
     description: 'Make a YouTube short video by using the free tool Antigravity. Complete ready-made 2D animation model with a step-by-step setup guide.',
