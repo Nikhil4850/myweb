@@ -253,17 +253,42 @@
 
 <!-- Floating Chatbot -->
 <button class="chat-float" id="chatFloatBtn" aria-label="Open Chatbot">
-  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    <circle cx="9" cy="10" r="1" fill="white" stroke="none"/>
-    <circle cx="12" cy="10" r="1" fill="white" stroke="none"/>
-    <circle cx="15" cy="10" r="1" fill="white" stroke="none"/>
+  <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="34" height="34">
+    <!-- Robot head -->
+    <rect x="12" y="18" width="40" height="30" rx="8" fill="white" opacity="0.95"/>
+    <!-- Eyes -->
+    <rect x="20" y="27" width="8" height="8" rx="2" fill="#6366f1"/>
+    <rect x="36" y="27" width="8" height="8" rx="2" fill="#6366f1"/>
+    <!-- Eye shine -->
+    <rect x="22" y="29" width="2" height="2" rx="1" fill="white"/>
+    <rect x="38" y="29" width="2" height="2" rx="1" fill="white"/>
+    <!-- Mouth -->
+    <rect x="21" y="39" width="22" height="4" rx="2" fill="#6366f1" opacity="0.7"/>
+    <!-- Antenna -->
+    <line x1="32" y1="18" x2="32" y2="10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="32" cy="8" r="3" fill="white"/>
+    <!-- Ears -->
+    <rect x="6" y="26" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
+    <rect x="52" y="26" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
   </svg>
 </button>
 
 <div class="chatbot-popup" id="chatbotPopup">
   <div class="chatbot-header">
-    <div class="chatbot-header-avatar">🤖</div>
+    <div class="chatbot-header-avatar">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+        <rect x="12" y="18" width="40" height="30" rx="8" fill="white" opacity="0.95"/>
+        <rect x="20" y="27" width="8" height="8" rx="2" fill="#6366f1"/>
+        <rect x="36" y="27" width="8" height="8" rx="2" fill="#6366f1"/>
+        <rect x="22" y="29" width="2" height="2" rx="1" fill="white"/>
+        <rect x="38" y="29" width="2" height="2" rx="1" fill="white"/>
+        <rect x="21" y="39" width="22" height="4" rx="2" fill="#6366f1" opacity="0.7"/>
+        <line x1="32" y1="18" x2="32" y2="10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="32" cy="8" r="3" fill="white"/>
+        <rect x="6" y="26" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
+        <rect x="52" y="26" width="6" height="10" rx="3" fill="white" opacity="0.8"/>
+      </svg>
+    </div>
     <div class="chatbot-header-info">
       <div class="chatbot-header-name">Niks Assistant</div>
       <div class="chatbot-header-status">🟢 Online — Ask me anything</div>
@@ -271,53 +296,156 @@
     <button class="chatbot-close" id="chatCloseBtn">✕</button>
   </div>
   <div class="chatbot-messages" id="chatMessages">
-    <div class="chat-msg bot">👋 Hi! I'm here to help you find the perfect project. What are you looking for?</div>
+    <div class="chat-msg bot">👋 Hi! I'm Niks Assistant. I can help you find projects, answer pricing questions, and more. What do you need?</div>
   </div>
   <div class="chatbot-options" id="chatOptions">
-    <button class="chat-option-btn" data-msg="Browse all projects">📂 Browse all projects</button>
-    <button class="chat-option-btn" data-msg="What is the cheapest project?">💸 Cheapest project?</button>
-    <button class="chat-option-btn" data-msg="I need a project under ₹500">🎯 Projects under ₹500</button>
-    <button class="chat-option-btn" data-msg="How do I get my files after payment?">📦 How to download after payment?</button>
+    <button class="chat-option-btn" data-msg="Show all projects">📂 Show all projects</button>
+    <button class="chat-option-btn" data-msg="What projects are available?">🗂️ What projects are available?</button>
+    <button class="chat-option-btn" data-msg="What is the price?">💰 Pricing info</button>
+    <button class="chat-option-btn" data-msg="How do I download after payment?">📦 Download after payment</button>
+    <button class="chat-option-btn" data-msg="Do you have a refund policy?">🔄 Refund policy</button>
     <button class="chat-option-btn" data-msg="Contact support">📞 Contact support</button>
   </div>
   <div class="chatbot-input-row">
-    <input class="chatbot-input" id="chatInput" type="text" placeholder="Type a message…" />
+    <input class="chatbot-input" id="chatInput" type="text" placeholder="Ask me anything…" />
     <button class="chatbot-send" id="chatSendBtn">➤</button>
   </div>
 </div>
 
 <script>
 (function() {
-  const btn = document.getElementById('chatFloatBtn');
-  const popup = document.getElementById('chatbotPopup');
+  const btn    = document.getElementById('chatFloatBtn');
+  const popup  = document.getElementById('chatbotPopup');
   const closeBtn = document.getElementById('chatCloseBtn');
   const messages = document.getElementById('chatMessages');
-  const options = document.getElementById('chatOptions');
-  const input = document.getElementById('chatInput');
-  const sendBtn = document.getElementById('chatSendBtn');
+  const options  = document.getElementById('chatOptions');
+  const input    = document.getElementById('chatInput');
+  const sendBtn  = document.getElementById('chatSendBtn');
 
-  const responses = {
-    'browse all projects': '📂 Scroll up to see all our projects! You can filter by price or popularity using the buttons above the grid.',
-    'what is the cheapest project?': '💸 Our cheapest projects start at just ₹99! Look for the "₹99" filter button at the top of the projects section.',
-    'i need a project under ₹500': '🎯 We have many projects under ₹500 — ₹99, ₹199, ₹299, ₹399, and ₹499 tiers. Use the price filter to browse them!',
-    'how do i get my files after payment?': '📦 After completing payment, you will be redirected to a download page where you can instantly download your project files.',
-    'contact support': '📞 Visit our <a href="contact.html" style="color:var(--primary)">Contact page</a> and we\'ll get back to you as soon as possible!',
-  };
+  // keyword → reply map (each entry has keywords[] and reply)
+  const kb = [
+    {
+      keywords: ['show all', 'browse', 'all project', 'see project', 'list project', 'view project'],
+      reply: '📂 You can browse all our projects on the homepage! Use the filter buttons to sort by price (₹99, ₹199, ₹299, ₹399, ₹499, ₹999) or click 🔥 Popular to see bestsellers.'
+    },
+    {
+      keywords: ['what project', 'available project', 'which project', 'type of project', 'kind of project'],
+      reply: '🗂️ We offer a wide range of projects including:<br>• 🌐 Web apps (portfolio, e-commerce, chat, dashboard)<br>• 📱 React Native mobile apps<br>• 🎬 2D & 3D YouTube Short Models<br>• 🏥 Hospital Management System<br>• 🚗 3D Bugatti Hypercar Showcase<br><br>All come with source code and documentation.'
+    },
+    {
+      keywords: ['price', 'cost', 'how much', 'pricing', 'cheap', 'expensive', 'rate', '₹', 'rupee', 'affordable'],
+      reply: '💰 Our pricing tiers:<br>• ₹99 — Simple web projects<br>• ₹199 — Small apps<br>• ₹299 — Intermediate projects<br>• ₹399 — Advanced apps<br>• ₹499 — Full-stack / model projects<br>• ₹999 — Premium projects (3D models, HMS)<br><br>All are one-time payments with instant access!'
+    },
+    {
+      keywords: ['download', 'get file', 'after payment', 'how to get', 'receive', 'access', 'zip', 'source code'],
+      reply: '📦 After completing payment you are automatically redirected to a download page where you can instantly download all your files — source code ZIP, APK, PDFs, etc. No waiting!'
+    },
+    {
+      keywords: ['refund', 'money back', 'return', 'cancel'],
+      reply: '🔄 We have a refund policy in place. Please visit our <a href="refund.html" style="color:var(--primary)">Refund Policy page</a> for full details. For refund requests, go to our <a href="contact.html" style="color:var(--primary)">Contact page</a>.'
+    },
+    {
+      keywords: ['contact', 'support', 'help', 'issue', 'problem', 'reach', 'email', 'talk'],
+      reply: '📞 Need help? Visit our <a href="contact.html" style="color:var(--primary)">Contact page</a> to send us a message. We reply within 24 hours!'
+    },
+    {
+      keywords: ['payment', 'pay', 'razorpay', 'cashfree', 'secure', 'safe', 'upi', 'card'],
+      reply: '🔒 We use Razorpay for secure payments. We accept UPI, debit/credit cards, net banking, and more. All transactions are SSL encrypted.'
+    },
+    {
+      keywords: ['demo', 'preview', 'live demo', 'try', 'test'],
+      reply: '👀 Most projects have a live demo! Click the <strong>Live Demo</strong> button on any project card to preview it before buying.'
+    },
+    {
+      keywords: ['custom', 'custom order', 'custom project', 'build for me', 'custom work', 'custom development'],
+      reply: '🛠️ Yes, we do custom development! Visit our <a href="custom-order.html" style="color:var(--primary)">Custom Orders page</a> to submit your requirements and get a quote.'
+    },
+    {
+      keywords: ['2d', '2d model', '2d short', 'youtube short', 'antigravity', 'short video'],
+      reply: '🎬 Our <strong>2D YouTube Short Model</strong> (₹499) includes a ready-made 2D animation model + setup PDF to create viral YouTube Shorts using the free tool Antigravity. <a href="project.html?id=proj_2dshort_001" style="color:var(--primary)">View project →</a>'
+    },
+    {
+      keywords: ['3d', '3d model', '3d short', '3d animation', '3d youtube', 'viral 3d'],
+      reply: '🎬 Our <strong>3D YouTube Short Video Model</strong> (₹999) lets you create viral 3D YouTube Shorts. Includes a 3D model ZIP + step-by-step setup PDF. <a href="project.html?id=proj_3dshort_001" style="color:var(--primary)">View project →</a>'
+    },
+    {
+      keywords: ['bugatti', '3d car', 'hypercar', 'aether', 'three.js', 'react three'],
+      reply: '🚗 <strong>AETHER – Bugatti 3D Hypercar Showcase</strong> (₹999) is a premium interactive 3D car project built with Next.js 15, Three.js, and React Three Fiber. <a href="project.html?id=proj_bugatti_001" style="color:var(--primary)">View project →</a>'
+    },
+    {
+      keywords: ['hospital', 'hms', 'medicore', 'react native', 'mobile app', 'apk'],
+      reply: '🏥 <strong>MediCore HMS</strong> (₹999) is a full Hospital Management System with React Native mobile app, web dashboard, 25+ screens, role-based login, and more. <a href="project.html?id=proj_hms_001" style="color:var(--primary)">View project →</a>'
+    },
+    {
+      keywords: ['ecommerce', 'e-commerce', 'shopping', 'cart', 'store'],
+      reply: '🛒 Our <strong>E-Commerce App</strong> (₹499) is a complete shopping platform with cart, payments, admin dashboard, and order tracking. <a href="project.html?id=proj_001" style="color:var(--primary)">View project →</a>'
+    },
+    {
+      keywords: ['setup', 'install', 'how to run', 'how to use', 'guide', 'instruction', 'tutorial'],
+      reply: '📖 Every project comes with a setup guide. You can also visit our <a href="setup-guide.html" style="color:var(--primary)">Setup Guide page</a> for general installation help.'
+    },
+    {
+      keywords: ['about', 'who are you', 'who made', 'niksprojects', 'niks project', 'team'],
+      reply: '👨‍💻 Niksprojects is a web & app development studio based in Nandura, Maharashtra, India. We build high-quality, ready-to-use student and developer projects. <a href="about.html" style="color:var(--primary)">Learn more →</a>'
+    },
+    {
+      keywords: ['blog', 'article', 'read', 'learn', 'tutorial'],
+      reply: '📚 We have a blog with articles on web dev, React, Node.js, freelancing, and more! <a href="blog.html" style="color:var(--primary)">Visit our Blog →</a>'
+    },
+    {
+      keywords: ['faq', 'frequently asked', 'question', 'doubt'],
+      reply: '❓ Check our <a href="faq.html" style="color:var(--primary)">FAQ page</a> — it covers the most common questions about projects, payments, and downloads.'
+    },
+    {
+      keywords: ['hi', 'hello', 'hey', 'hii', 'helo', 'namaste', 'good morning', 'good evening'],
+      reply: '👋 Hello! Great to see you here. How can I help you today? You can ask me about projects, pricing, downloads, or anything else!'
+    },
+    {
+      keywords: ['thank', 'thanks', 'thank you', 'thx', 'ty'],
+      reply: "😊 You're welcome! Feel free to ask if you need anything else. Happy coding! 🚀"
+    },
+  ];
 
-  function addMsg(text, type) {
+  function findReply(text) {
+    const lower = text.toLowerCase();
+    for (const entry of kb) {
+      if (entry.keywords.some(k => lower.includes(k))) {
+        return entry.reply;
+      }
+    }
+    return '🤔 I didn\'t quite catch that. Try asking about <strong>pricing</strong>, <strong>projects</strong>, <strong>downloads</strong>, or <strong>refunds</strong>. Or visit our <a href="contact.html" style="color:var(--primary)">Contact page</a> for personal support!';
+  }
+
+  function addMsg(html, type) {
     const div = document.createElement('div');
     div.className = 'chat-msg ' + type;
-    div.innerHTML = text;
+    div.innerHTML = html;
     messages.appendChild(div);
     messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showTyping() {
+    const t = document.createElement('div');
+    t.className = 'chat-msg bot chat-typing';
+    t.id = 'typingIndicator';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(t);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typingIndicator');
+    if (t) t.remove();
   }
 
   function handleMessage(text) {
     addMsg(text, 'user');
     options.style.display = 'none';
-    const key = text.toLowerCase().trim();
-    const reply = responses[key] || '🤔 I\'m not sure about that. Visit our <a href="contact.html" style="color:var(--primary)">Contact page</a> for more help!';
-    setTimeout(() => addMsg(reply, 'bot'), 500);
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      addMsg(findReply(text), 'bot');
+    }, 700);
   }
 
   btn.addEventListener('click', () => popup.classList.toggle('open'));
@@ -333,7 +461,10 @@
   });
 
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { const val = input.value.trim(); if (val) { handleMessage(val); input.value = ''; } }
+    if (e.key === 'Enter') {
+      const val = input.value.trim();
+      if (val) { handleMessage(val); input.value = ''; }
+    }
   });
 })();
 </script>
