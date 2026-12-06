@@ -327,7 +327,7 @@ const projects = [
   {
     id: 'proj_3dshort_001',
     title: '🎬 3D YouTube Short Video Model',
-    description: 'The model is use to make viral youtube 3d short video',
+    description: 'Make a YouTube short video by using the free tool Antigravity. Complete ready-made 3D animation model with a step-by-step setup guide.',
     tech: ['3D Model ZIP File', 'Setup PDF'],
     price: 999,
     originalPrice: 1999,
