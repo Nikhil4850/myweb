@@ -251,7 +251,92 @@
   <script src="js/main.js"></script>
 
 
-<a href="https://wa.me/917058871972?text=Hello%20Nik%27s%20Projects%2C%20I%20visited%20your%20website%20and%20I%20am%20interested%20in%20your%20services.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Chat on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="white"><path d="M16 2C8.268 2 2 8.268 2 16c0 2.492.648 4.831 1.78 6.86L2 30l7.34-1.742A13.94 13.94 0 0 0 16 30c7.732 0 14-6.268 14-14S23.732 2 16 2zm0 25.6a11.54 11.54 0 0 1-5.88-1.608l-.42-.252-4.356 1.032 1.056-4.236-.276-.432A11.56 11.56 0 0 1 4.4 16C4.4 9.59 9.59 4.4 16 4.4S27.6 9.59 27.6 16 22.41 27.6 16 27.6zm6.344-8.668c-.348-.174-2.06-1.016-2.38-1.132-.32-.116-.552-.174-.784.174-.232.348-.9 1.132-1.104 1.364-.204.232-.406.26-.754.086-.348-.174-1.468-.54-2.796-1.724-1.032-.92-1.728-2.056-1.932-2.404-.204-.348-.022-.536.152-.708.158-.156.348-.406.522-.61.174-.202.232-.348.348-.58.116-.232.058-.436-.028-.61-.088-.174-.784-1.888-1.074-2.584-.282-.678-.57-.586-.784-.596l-.668-.012c-.232 0-.61.086-.928.434-.32.348-1.22 1.192-1.22 2.906s1.248 3.372 1.422 3.604c.174.232 2.456 3.748 5.952 5.256.832.36 1.482.574 1.988.734.836.266 1.596.228 2.198.138.67-.1 2.06-.842 2.35-1.656.29-.814.29-1.512.204-1.656-.086-.144-.318-.232-.666-.406z"/></svg></a>
+<!-- Floating Chatbot -->
+<button class="chat-float" id="chatFloatBtn" aria-label="Open Chatbot">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    <circle cx="9" cy="10" r="1" fill="white" stroke="none"/>
+    <circle cx="12" cy="10" r="1" fill="white" stroke="none"/>
+    <circle cx="15" cy="10" r="1" fill="white" stroke="none"/>
+  </svg>
+</button>
+
+<div class="chatbot-popup" id="chatbotPopup">
+  <div class="chatbot-header">
+    <div class="chatbot-header-avatar">🤖</div>
+    <div class="chatbot-header-info">
+      <div class="chatbot-header-name">Niks Assistant</div>
+      <div class="chatbot-header-status">🟢 Online — Ask me anything</div>
+    </div>
+    <button class="chatbot-close" id="chatCloseBtn">✕</button>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">👋 Hi! I'm here to help you find the perfect project. What are you looking for?</div>
+  </div>
+  <div class="chatbot-options" id="chatOptions">
+    <button class="chat-option-btn" data-msg="Browse all projects">📂 Browse all projects</button>
+    <button class="chat-option-btn" data-msg="What is the cheapest project?">💸 Cheapest project?</button>
+    <button class="chat-option-btn" data-msg="I need a project under ₹500">🎯 Projects under ₹500</button>
+    <button class="chat-option-btn" data-msg="How do I get my files after payment?">📦 How to download after payment?</button>
+    <button class="chat-option-btn" data-msg="Contact support">📞 Contact support</button>
+  </div>
+  <div class="chatbot-input-row">
+    <input class="chatbot-input" id="chatInput" type="text" placeholder="Type a message…" />
+    <button class="chatbot-send" id="chatSendBtn">➤</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const btn = document.getElementById('chatFloatBtn');
+  const popup = document.getElementById('chatbotPopup');
+  const closeBtn = document.getElementById('chatCloseBtn');
+  const messages = document.getElementById('chatMessages');
+  const options = document.getElementById('chatOptions');
+  const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSendBtn');
+
+  const responses = {
+    'browse all projects': '📂 Scroll up to see all our projects! You can filter by price or popularity using the buttons above the grid.',
+    'what is the cheapest project?': '💸 Our cheapest projects start at just ₹99! Look for the "₹99" filter button at the top of the projects section.',
+    'i need a project under ₹500': '🎯 We have many projects under ₹500 — ₹99, ₹199, ₹299, ₹399, and ₹499 tiers. Use the price filter to browse them!',
+    'how do i get my files after payment?': '📦 After completing payment, you will be redirected to a download page where you can instantly download your project files.',
+    'contact support': '📞 You can reach us on WhatsApp: <a href="https://wa.me/917058871972" target="_blank" style="color:var(--primary)">+91 70588 71972</a>',
+  };
+
+  function addMsg(text, type) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + type;
+    div.innerHTML = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function handleMessage(text) {
+    addMsg(text, 'user');
+    options.style.display = 'none';
+    const key = text.toLowerCase().trim();
+    const reply = responses[key] || '🤔 I\'m not sure about that. Please contact us on <a href="https://wa.me/917058871972" target="_blank" style="color:var(--primary)">WhatsApp</a> for more help!';
+    setTimeout(() => addMsg(reply, 'bot'), 500);
+  }
+
+  btn.addEventListener('click', () => popup.classList.toggle('open'));
+  closeBtn.addEventListener('click', () => popup.classList.remove('open'));
+
+  options.querySelectorAll('.chat-option-btn').forEach(b => {
+    b.addEventListener('click', () => handleMessage(b.dataset.msg));
+  });
+
+  sendBtn.addEventListener('click', () => {
+    const val = input.value.trim();
+    if (val) { handleMessage(val); input.value = ''; }
+  });
+
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const val = input.value.trim(); if (val) { handleMessage(val); input.value = ''; } }
+  });
+})();
+</script>
 </body>
 </html>
 
