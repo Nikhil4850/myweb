@@ -70,6 +70,11 @@
           </div>
           
           <div class="form-group">
+            <label for="phone">Phone Number <span style="color:var(--muted);font-weight:400;font-size:0.82rem;">(optional)</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000">
+          </div>
+
+          <div class="form-group">
             <label for="message">Message *</label>
             <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
           </div>
@@ -218,6 +223,7 @@
     const templateParams = {
       from_name:  this.querySelector('[name="from_name"]').value.trim(),
       from_email: this.querySelector('[name="from_email"]').value.trim(),
+      phone:      this.querySelector('[name="phone"]').value.trim() || 'Not provided',
       subject:    this.querySelector('[name="subject"]').value,
       message:    this.querySelector('[name="message"]').value.trim(),
     };
