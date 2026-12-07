@@ -18,7 +18,12 @@ function initializeProjects() {
   if (typeof projects !== 'undefined' && projects && projects.length > 0) {
     console.log('Projects loaded:', projects.length, 'projects');
     filteredProjects = [...projects];
-    filteredProjects.sort((a, b) => b.price - a.price);
+    // Always keep featured project first, sort rest by price high-to-low
+    filteredProjects.sort((a, b) => {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+      return b.price - a.price;
+    });
     renderProjects();
     setupEventListeners();
     setupSearch();

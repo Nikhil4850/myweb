@@ -1,6 +1,39 @@
 const projects = [
 
-  // ── ₹1 ── (5 projects)
+  // ── FEATURED FIRST ──
+  {
+    id: 'proj_adv3dshort_001',
+    title: '🎬 Advance 3D YouTube Short Video Model',
+    description: 'Make a YouTube short video by using the free tool Antigravity. Complete ready-made Advanced 3D animation model with a step-by-step setup guide.',
+    disclaimer: 'Every video is unique, and identical results are not guaranteed. Output may vary depending on user inputs, prompts, and settings. We are not responsible if the final output does not exactly match our sample or demonstration videos.',
+    tech: ['3D Model ZIP File', 'Setup PDF'],
+    price: 999,
+    originalPrice: 1999,
+    discount: 50,
+    demoUrl: '',
+    noDemo: true,
+    featured: true,
+    thumbnail: 'https://i.ytimg.com/vi/bmuGI6w8y7w/maxresdefault.jpg',
+    features: [
+      'Ready-Made Advanced 3D Animation Model',
+      'Make Viral YouTube Short Videos',
+      'Complete 3D Model ZIP File Included',
+      'Step-by-Step Setup PDF Guide',
+      'Vertical 9:16 Short Video Format',
+      'Beginner Friendly Instructions',
+      'Easy to Customize',
+      'Instant Download After Purchase',
+    ],
+    available: true,
+    popular: true,
+    githubZip: '',
+    downloads: [
+      { label: '📄 Advanced 3D Model Setup PDF', icon: '📄', url: 'https://github.com/Harshadip1/3D-youtbe-short/raw/refs/heads/main/advanced%203d%20short.pdf', hint: 'Step-by-step setup guide for the Advanced 3D YouTube short model' },
+      { label: '📦 Advanced 3D Model ZIP File', icon: '📦', url: 'https://drive.google.com/uc?export=download&id=1Ga1P_DWKFP4kk5_jfdNjnjJZrh2i', hint: 'Complete Advanced 3D YouTube short model files (ZIP)' },
+    ],
+  },
+
+
   {
     id: 'proj_003',
     title: 'Developer Portfolio Website',
@@ -322,37 +355,6 @@ const projects = [
     popular: true,
     category: '3d',
     githubZip: 'https://github.com/Nikhil4850/bugatti-3d-model/archive/refs/heads/main.zip',
-  },
-
-  {
-    id: 'proj_adv3dshort_001',
-    title: '🎬 Advance 3D YouTube Short Video Model',
-    description: 'Make a YouTube short video by using the free tool Antigravity. Complete ready-made Advanced 3D animation model with a step-by-step setup guide.',
-    disclaimer: 'Every video is unique, and identical results are not guaranteed. Output may vary depending on user inputs, prompts, and settings. We are not responsible if the final output does not exactly match our sample or demonstration videos.',
-    tech: ['3D Model ZIP File', 'Setup PDF'],
-    price: 999,
-    originalPrice: 1999,
-    discount: 50,
-    demoUrl: '',
-    noDemo: true,
-    thumbnail: 'https://i.ytimg.com/vi/bmuGI6w8y7w/maxresdefault.jpg',
-    features: [
-      'Ready-Made Advanced 3D Animation Model',
-      'Make Viral YouTube Short Videos',
-      'Complete 3D Model ZIP File Included',
-      'Step-by-Step Setup PDF Guide',
-      'Vertical 9:16 Short Video Format',
-      'Beginner Friendly Instructions',
-      'Easy to Customize',
-      'Instant Download After Purchase',
-    ],
-    available: true,
-    popular: true,
-    githubZip: '',
-    downloads: [
-      { label: '📄 Advanced 3D Model Setup PDF', icon: '📄', url: 'https://github.com/Harshadip1/3D-youtbe-short/raw/refs/heads/main/advanced%203d%20short.pdf', hint: 'Step-by-step setup guide for the Advanced 3D YouTube short model' },
-      { label: '📦 Advanced 3D Model ZIP File', icon: '📦', url: 'https://drive.google.com/uc?export=download&id=1Ga1P_DWKFP4kk5_jfdNjnjJZrh2i', hint: 'Complete Advanced 3D YouTube short model files (ZIP)' },
-    ],
   },
 
   {
