@@ -29,7 +29,7 @@ const projects = [
     githubZip: '',
     downloads: [
       { label: '📄 Advanced 3D Model Setup PDF', icon: '📄', url: 'https://github.com/Harshadip1/3D-youtbe-short/raw/refs/heads/main/advanced%203d%20short.pdf', hint: 'Step-by-step setup guide for the Advanced 3D YouTube short model' },
-      { label: '📦 Advanced 3D Model ZIP File', icon: '📦', url: 'https://drive.google.com/uc?export=download&id=1Ga1P_DWKFP4kk5_jfdNjnjJZrh2i', hint: 'Complete Advanced 3D YouTube short model files (ZIP)' },
+      { label: '📦 Advanced 3D Model ZIP File', icon: '📦', url: 'https://drive.google.com/uc?export=download&id=1c0CbNDaK6CyMKCR4ndpLkPSc7RApZwsM', hint: 'Complete Advanced 3D YouTube short model files (ZIP)' },
     ],
   },
 
