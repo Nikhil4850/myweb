@@ -333,7 +333,8 @@ const projects = [
     price: 999,
     originalPrice: 1999,
     discount: 50,
-    demoUrl: 'https://youtube.com/shorts/bmuGI6w8y7w',
+    demoUrl: '',
+    noDemo: true,
     thumbnail: 'https://i.ytimg.com/vi/bmuGI6w8y7w/maxresdefault.jpg',
     features: [
       'Ready-Made Advanced 3D Animation Model',
