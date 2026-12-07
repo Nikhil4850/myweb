@@ -65,6 +65,11 @@
         <h1 style="font-size:1.8rem;font-weight:800;margin:1rem 0 0.4rem;">${project.title}</h1>
         <p style="color:var(--muted);margin-bottom:2rem;font-size:0.95rem;">${project.description}</p>
 
+        ${project.disclaimer ? `
+        <div style="background:rgba(239,68,68,0.08);border-left:4px solid #ef4444;border-radius:0 10px 10px 0;padding:0.9rem 1.1rem;margin-bottom:1.5rem;font-size:0.85rem;color:#fca5a5;line-height:1.6;">
+          ⚠️ <strong style="color:#f87171;">Disclaimer:</strong> ${project.disclaimer}
+        </div>` : ''}
+
         <div class="detail-sidebar" style="position:static;">
           <div class="detail-price">₹${project.price} ${project.originalPrice ? `<span style="font-size:1rem;color:var(--muted);text-decoration:line-through;font-weight:400;">₹${project.originalPrice}</span>` : ''}</div>
           ${project.discount ? `<div style="display:inline-block;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:0.78rem;font-weight:700;padding:0.25rem 0.7rem;border-radius:50px;margin-bottom:0.75rem;">${project.discount}% OFF</div>` : ''}
